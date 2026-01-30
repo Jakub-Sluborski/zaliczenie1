@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Rejestracja</title>
+    <style>
+        .error-message { color: red; font-size: 0.9em; margin-top: 2px; }
+        .input-group { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+<h1>Zarejestruj się</h1>
+
+<form th:action="@{/register}" th:object="${user}" method="post" novalidate>
+
+    <div th:if="${error}" style="color: red; margin-bottom: 10px;">
+        <p th:text="${error}"></p>
+    </div>
+
+    <div class="input-group">
+        <label>Nazwa użytkownika:</label>
+        <input type="text" th:field="*{username}"/>
+
+        <div class="error-message" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+    </div>
+
+    <div class="input-group">
+        <label>Email:</label>
+        <input type="email" th:field="*{email}"/>
+        <div class="error-message" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+    </div>
+
+    <div class="input-group">
+        <label>Hasło:</label>
+        <input type="password" th:field="*{password}"/>
+
+        <div class="error-message" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+    </div>
+
+    <button type="submit">Zarejestruj</button>
+</form>
+
+<p>Masz konto? <a href="/login">Zaloguj się</a></p>
+
+</body>
+</html>

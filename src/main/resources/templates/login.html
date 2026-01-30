@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Logowanie</title>
+    <style>
+        .msg { margin-bottom: 10px; padding: 10px; border-radius: 5px; }
+        .error { background-color: #ffcccc; color: #cc0000; }
+        .success { background-color: #ccffcc; color: #006600; }
+    </style>
+</head>
+<body>
+<h1>Zaloguj się</h1>
+
+<div th:if="${param.error}" class="msg error">
+    Nieprawidłowa nazwa użytkownika lub hasło.
+</div>
+
+<div th:if="${param.logout}" class="msg success">
+    Wylogowano pomyślnie.
+</div>
+
+<form th:action="@{/login}" method="post">
+    <div>
+        <label>Nazwa użytkownika: <input type="text" name="username" required/></label>
+    </div>
+    <div>
+        <label>Hasło: <input type="password" name="password" required/></label>
+    </div>
+    <div>
+        <button type="submit">Zaloguj</button>
+    </div>
+</form>
+
+<p>Nie masz konta? <a href="/register">Zarejestruj się</a></p>
+
+</body>
+</html>

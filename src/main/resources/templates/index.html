@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Strona Główna</title>
+</head>
+<body>
+<div th:if="${username}">
+    <h1>Cześć, <span th:text="${username}">User</span>!</h1>
+    <p>Jesteś zalogowany w bezpiecznej strefie.</p>
+
+    <p>
+        <a th:href="@{/tasks}" style="font-size: 20px; font-weight: bold;">📂 Przejdź do listy zadań</a>
+    </p>
+    <hr/>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Wyloguj się</button>
+    </form>
+</div>
+
+<div th:unless="${username}">
+    <h1>Witaj w bezpiecznej aplikacji!</h1>
+    <p><a th:href="@{/login}">Zaloguj się</a>, aby zobaczyć swoje zadania.</p>
+</div>
+</body>
+</html>

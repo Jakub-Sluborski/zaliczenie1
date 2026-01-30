@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Moje Zadania</title>
+</head>
+<body>
+<h1>Moje Zadania</h1>
+<a href="/">Powrót do strony głównej</a>
+
+<form th:action="@{/tasks}" method="post">
+    <input type="text" name="description" placeholder="Co masz do zrobienia?" required>
+    <button type="submit">Dodaj</button>
+</form>
+
+<hr/>
+
+<ul>
+    <li th:each="task : ${tasks}">
+        <span th:text="${task.description}">Opis zadania</span>
+        <span th:if="${task.isCompleted}" style="color: green;">(Zrobione)</span>
+    </li>
+</ul>
+</body>
+</html>
